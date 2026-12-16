@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Accommodation Booking</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: #f4f6f9;
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      background: #ffffff;
+      max-width: 640px;
+      width: 100%;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    h2 { margin-top: 0; margin-bottom: 6px; color: #1a202c; }
+    p.subtitle { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+    
+    .pricing-notice {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      color: #1e40af;
+      line-height: 1.6;
+    }
+    .pricing-notice strong { color: #1e3a8a; }
+    .pricing-notice ul {
+      margin: 6px 0 0 0;
+      padding-left: 20px;
+    }
+    .pricing-notice li { margin-bottom: 4px; }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 24px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: #334155; font-size: 13.5px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14.5px;
+      background: #fff;
+    }
+    input[type="file"] {
+      padding: 8px 10px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .row { display: flex; gap: 12px; }
+    .row .form-group { flex: 1; }
+    @media (max-width: 520px) {
+      .row { flex-direction: column; gap: 0; }
+      .payment-card { flex-direction: column; text-align: center; }
+    }
+
+    .helper-text {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    .headcount-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    .summary-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 18px;
+      margin: 24px 0;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #166534;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+    .summary-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 700;
+      color: #14532d;
+      border-top: 1px dashed #86efac;
+      padding-top: 12px;
+      margin-top: 10px;
+    }
+
+    /* Payment QR & Bank Details Card */
+    .payment-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .qr-box {
+      flex-shrink: 0;
+      background: #fff;
+      padding: 8px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .qr-box img {
+      width: 200px;
+      height: 200px;
+      display: block;
+      object-fit: contain;
+    }
+    .qr-caption {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .bank-details {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.6;
+    }
+    .bank-details strong { color: #0f172a; }
+    .pay-highlight {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+
+    .error { color: #dc2626; font-size: 13px; margin-top: 6px; display: none; }
+    
+    button {
+      width: 100%;
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 8px;
+    }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    /* Success Confirmation Box */
+    .success-message {
+      display: none;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      padding: 24px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .success-message h3 { margin-top: 0; color: #047857; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Accommodation Registration</h2>
+  <p class="subtitle">Shared accommodation booking for student teams and mentors.</p>
+
+  <div class="pricing-notice">
+    <strong>Accommodation Type:</strong> Sharing Accommodation (Per Person)
+    <ul>
+      <li><strong>Check-in on or before 27th Jan 2027 (2:00 PM):</strong> ₹2,400 flat package (covers 26th Jan 2027 – 30th Jan 2027)</li>
+      <li><strong>Check-in 27th Jan 2027 (after 2:00 PM before 9:00 PM):</strong> ₹2,100 flat package (covers 26th Jan 2027 – 30th Jan 2027)</li>
+      <li><strong>Check-in after 27th Jan 2027 (9:00 PM):</strong> ₹1,600 flat package (covers 27th Jan 2027 – 30th Jan 2027)</li>
+      <li><strong>Outside Event Dates:</strong> ₹300 / night / person</li>
+    </ul>
+  </div>
+
+  <form id="bookingForm">
+    <!-- Section 1: Team & Contact Details -->
+    <div class="section-title">Team & Contact Details</div>
+    <div class="row">
+      <div class="form-group">
+        <label for="teamId">Team ID Number *</label>
+        <input type="text" id="teamId" name="teamId" required placeholder="e.g., TM-1042" />
+      </div>
+      <div class="form-group">
+        <label for="fullName">Team Lead / Contact Full Name *</label>
+        <input type="text" id="fullName" name="fullName" required placeholder="Enter full name" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" name="email" required placeholder="you@example.com" />
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="phone">Primary Phone / WhatsApp *</label>
+        <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210" />
+      </div>
+      <div class="form-group">
+        <label for="secondaryPhone">Secondary Contact Number *</label>
+        <input type="tel" id="secondaryPhone" name="secondaryPhone" required placeholder="+91 91234 56789" />
+      </div>
+    </div>
+
+    <!-- Section 2: Institution & Location -->
+    <div class="section-title">Institution & Location Details</div>
+    <div class="form-group">
+      <label for="collegeName">College / University Name *</label>
+      <input type="text" id="collegeName" name="collegeName" required placeholder="Enter full college or university name" />
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="city">City *</label>
+        <input type="text" id="city" name="city" required placeholder="City" />
+      </div>
+      <div class="form-group">
+        <label for="state">State *</label>
+        <input type="text" id="state" name="state" required placeholder="State" />
+      </div>
+      <div class="form-group">
+        <label for="country">Country *</label>
+        <input type="text" id="country" name="country" value="India" required placeholder="Country" />
+      </div>
+    </div>
+
+    <!-- Section 3: Participants & Mentor -->
+    <div class="section-title">Participants & Mentor Details</div>
+    <div class="row">
+      <div class="form-group">
+        <label for="maleStudents">Male Student Participants *</label>
+        <input type="number" id="maleStudents" name="maleStudents" min="0" value="0" required />
+      </div>
+      <div class="form-group">
+        <label for="femaleStudents">Female Student Participants *</label>
+        <input type="number" id="femaleStudents" name="femaleStudents" min="0" value="0" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="mentorComing">Is a Mentor Coming? *</label>
+        <select id="mentorComing" name="mentorComing" required>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </div>
+      <div class="form-group" id="mentorGenderGroup" style="display: none;">
+        <label for="mentorGender">Mentor Gender *</label>
+        <select id="mentorGender" name="mentorGender">
+          <option value="">-- Select Gender --</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="headcount-badge">
+      Total Requiring Accommodation: <span id="displayTotalPeople">0</span> Person(s)
+    </div>
+    <div id="peopleError" class="error">Please enter at least 1 student or mentor requiring accommodation.</div>
+
+    <!-- Section 4: Schedule -->
+    <div class="section-title">Check-in & Check-out Schedule</div>
+    <div class="row">
+      <div class="form-group">
+        <label for="checkinDate">Check-in Date *</label>
+        <input type="date" id="checkinDate" name="checkinDate" required />
+      </div>
+      <div class="form-group">
+        <label for="checkinTime">Check-in Time *</label>
+        <input type="time" id="checkinTime" name="checkinTime" value="12:00" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label for="checkoutDate">Check-out Date *</label>
+        <input type="date" id="checkoutDate" name="checkoutDate" required />
+      </div>
+      <div class="form-group">
+        <label for="checkoutTime">Check-out Time *</label>
+        <input type="time" id="checkoutTime" name="checkoutTime" value="11:00" required />
+      </div>
+    </div>
+
+    <div id="dateError" class="error">Check-out date & time must be after check-in.</div>
+
+    <!-- Hidden calculated values -->
+    <input type="hidden" id="totalParticipants" value="0" />
+    <input type="hidden" id="eventPackageType" value="None" />
+    <input type="hidden" id="eventPackageRate" value="0" />
+    <input type="hidden" id="outsideNights" value="0" />
+    <input type="hidden" id="totalAmount" value="0" />
+
+    <!-- Summary Box -->
+    <div class="summary-box">
+      <div class="summary-row">
+        <span>Total Guests (Students + Mentor):</span>
+        <span id="summaryGuests">0</span>
+      </div>
+      <div class="summary-row">
+        <span>Event Window Package (Per Person):</span>
+        <span id="summaryEventPackage">₹0 (None)</span>
+      </div>
+      <div class="summary-row">
+        <span>Outside Window Nights (₹300/night/person):</span>
+        <span id="summaryOutsideNights">0 night(s) (₹0)</span>
+      </div>
+      <div class="summary-row">
+        <span>Total Per-Person Cost:</span>
+        <span id="summaryPerPerson">₹0</span>
+      </div>
+      <div class="total-row">
+        <span>Total Payable:</span>
+        <span id="displayTotal">₹0</span>
+      </div>
+    </div>
+
+    <!-- Section 5: Payment QR & Verification -->
+    <div class="section-title">Payment & Receipt Verification</div>
+
+    <div class="payment-card">
+      <div class="qr-box">
+        <!-- Replace src with your actual QR code image file or URL -->
+        <img src="qr.png" alt="Payment QR Code" />
+        <div class="qr-caption">Scan with any UPI App</div>
+      </div>
+      <div class="bank-details">
+        <div class="pay-highlight">Amount to Pay: <span id="qrPayAmount">₹0</span></div><br>
+        <strong>UPI ID:</strong> rabvit2020@indianbk<br>
+	<strong>Bank Name:</strong> INDIAN BANK<br>
+        <strong>Account Name:</strong> RABVIT-2019<br>
+        <strong>Account No:</strong> 6797064087<br>
+        <strong>IFSC Code:</strong> IDIB000V143<br>
+        <strong>Branch Code:</strong> 02953
+      </div>
+    </div>
+
+
+    <div class="row">
+      <div class="form-group">
+        <label for="amountPaid">Total Amount Paid (₹) *</label>
+        <input type="number" id="amountPaid" name="amountPaid" min="1" step="any" required placeholder="e.g., 4800" />
+      </div>
+      <div class="form-group">
+        <label for="transactionNo">Transaction No. / UTR Reference ID *</label>
+        <input type="text" id="transactionNo" name="transactionNo" required placeholder="Enter UPI / NEFT / IMPS Transaction ID" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="paymentReceipt">Upload Payment / Transaction Receipt *</label>
+      <input type="file" id="paymentReceipt" name="paymentReceipt" accept="image/*,.pdf" required />
+      <div class="helper-text">Accepted formats: JPG, PNG, or PDF (Max 5 MB).</div>
+      <div id="fileError" class="error">File size exceeds 5 MB. Please upload a smaller receipt.</div>
+    </div>
+
+    <div id="submitError" class="error"></div>
+    <button type="submit" id="submitBtn">Confirm Booking</button>
+  </form>
+
+  <!-- Success Confirmation View -->
+  <div id="successBox" class="success-message">
+    <h3>Registration Submitted Successfully!</h3>
+    <p>Thank you! Your accommodation details and payment receipt have been recorded for Team <strong id="confTeamId"></strong>.</p>
+    <p style="font-size: 13px; color: #065f46;">Total Payable: <strong id="confAmount"></strong> | Total Amount Paid: <strong id="confPaidAmount"></strong></p>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // 1. GOOGLE APPS SCRIPT WEB APP URL
+  // =========================================================================
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwFZ4O03IhPJkPkoW0J2nngCT5pPmHfOCMz3vV6JAmcT11gJs47LDGXhTILVZIZK1inSg/exec';
+
+  // =========================================================================
+  // 2. EVENT WINDOW DEFINITIONS (January 2027)
+  // =========================================================================
+  const EVENT_YEAR  = 2027;
+  const EVENT_MONTH = 0; // January (0-indexed)
+
+  const FULL_EVENT_START     = new Date(EVENT_YEAR, EVENT_MONTH, 26, 12, 0, 0);
+  const FULL_EVENT_END       = new Date(EVENT_YEAR, EVENT_MONTH, 30, 11, 0, 0);
+  const ARRIVAL_CUTOFF_EARLY = new Date(EVENT_YEAR, EVENT_MONTH, 27, 14, 0, 0); // 27th Jan 2:00 PM
+  const ARRIVAL_CUTOFF_LATE  = new Date(EVENT_YEAR, EVENT_MONTH, 27, 21, 0, 0); // 27th Jan 9:00 PM
+
+  const PACKAGE_EARLY_RATE   = 2400; // Check-in <= 27th Jan 2:00 PM
+  const PACKAGE_MID_RATE     = 2100; // Check-in > 27th Jan 2:00 PM and <= 27th Jan 9:00 PM
+  const PACKAGE_LATE_RATE    = 1600; // Check-in > 27th Jan 9:00 PM
+  const RATE_OUTSIDE_NIGHT   = 300;  // ₹300 per night per person outside event window
+
+  // DOM Elements
+  const bookingForm         = document.getElementById('bookingForm');
+  const maleStudentsInput   = document.getElementById('maleStudents');
+  const femaleStudentsInput = document.getElementById('femaleStudents');
+  const mentorComingSelect  = document.getElementById('mentorComing');
+  const mentorGenderGroup   = document.getElementById('mentorGenderGroup');
+  const mentorGenderSelect  = document.getElementById('mentorGender');
+
+  const checkinDate  = document.getElementById('checkinDate');
+  const checkinTime  = document.getElementById('checkinTime');
+  const checkoutDate = document.getElementById('checkoutDate');
+  const checkoutTime = document.getElementById('checkoutTime');
+
+  const paymentReceiptInput = document.getElementById('paymentReceipt');
+  const fileError           = document.getElementById('fileError');
+  const submitError         = document.getElementById('submitError');
+
+  const displayTotalPeople   = document.getElementById('displayTotalPeople');
+  const summaryGuests        = document.getElementById('summaryGuests');
+  const summaryEventPackage  = document.getElementById('summaryEventPackage');
+  const summaryOutsideNights = document.getElementById('summaryOutsideNights');
+  const summaryPerPerson     = document.getElementById('summaryPerPerson');
+  const displayTotal         = document.getElementById('displayTotal');
+  const qrPayAmount          = document.getElementById('qrPayAmount');
+
+  const dateError   = document.getElementById('dateError');
+  const peopleError = document.getElementById('peopleError');
+  const submitBtn   = document.getElementById('submitBtn');
+
+  // Hidden fields
+  const hiddenTotalParticipants = document.getElementById('totalParticipants');
+  const hiddenEventPackageType  = document.getElementById('eventPackageType');
+  const hiddenEventPackageRate  = document.getElementById('eventPackageRate');
+  const hiddenOutsideNights     = document.getElementById('outsideNights');
+  const hiddenTotal             = document.getElementById('totalAmount');
+
+  mentorComingSelect.addEventListener('change', () => {
+    if (mentorComingSelect.value === 'yes') {
+      mentorGenderGroup.style.display = 'block';
+      mentorGenderSelect.setAttribute('required', 'required');
+    } else {
+      mentorGenderGroup.style.display = 'none';
+      mentorGenderSelect.removeAttribute('required');
+      mentorGenderSelect.value = '';
+    }
+    calculateBooking();
+  });
+
+  paymentReceiptInput.addEventListener('change', () => {
+    const file = paymentReceiptInput.files[0];
+    if (file && file.size > 5 * 1024 * 1024) {
+      fileError.style.display = 'block';
+      paymentReceiptInput.value = '';
+    } else {
+      fileError.style.display = 'none';
+    }
+  });
+
+  function calculateBooking() {
+    const males       = Math.max(0, parseInt(maleStudentsInput.value) || 0);
+    const females     = Math.max(0, parseInt(femaleStudentsInput.value) || 0);
+    const mentorCount = mentorComingSelect.value === 'yes' ? 1 : 0;
+    const totalPeople = males + females + mentorCount;
+
+    displayTotalPeople.textContent = totalPeople;
+    summaryGuests.textContent = `${totalPeople} (${males}M, ${females}F${mentorCount ? ', 1 Mentor' : ''})`;
+    hiddenTotalParticipants.value = totalPeople;
+
+    peopleError.style.display = totalPeople === 0 ? 'block' : 'none';
+
+    if (!checkinDate.value || !checkoutDate.value) {
+      resetSummary();
+      submitBtn.disabled = totalPeople === 0;
+      return;
+    }
+
+    const start = new Date(`${checkinDate.value}T${checkinTime.value || '00:00'}`);
+    const end   = new Date(`${checkoutDate.value}T${checkoutTime.value || '00:00'}`);
+
+    if (end <= start) {
+      dateError.style.display = 'block';
+      submitBtn.disabled = true;
+      resetSummary();
+      return;
+    }
+
+    dateError.style.display = 'none';
+    submitBtn.disabled = totalPeople === 0;
+
+    const startDay   = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    const endDay     = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+    const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+    let calendarNights = Math.round((endDay - startDay) / MS_PER_DAY);
+
+    if (calendarNights === 0) {
+      calendarNights = 1;
+    } else {
+      const checkoutMinutes = end.getHours() * 60 + end.getMinutes();
+      if (checkoutMinutes > 11 * 60) {
+        calendarNights += 1;
+      }
+    }
+
+    let hasEventWindowOverlap = false;
+    let outsideWindowNights = 0;
+
+    for (let i = 0; i < calendarNights; i++) {
+      const nightCheckin  = new Date(startDay.getFullYear(), startDay.getMonth(), startDay.getDate() + i, 12, 0, 0);
+      const nightCheckout = new Date(startDay.getFullYear(), startDay.getMonth(), startDay.getDate() + i + 1, 11, 0, 0);
+
+      if (nightCheckin >= FULL_EVENT_START && nightCheckout <= FULL_EVENT_END) {
+        hasEventWindowOverlap = true;
+      } else {
+        outsideWindowNights++;
+      }
+    }
+
+    let eventPackageCost  = 0;
+    let eventPackageLabel = 'None';
+
+    if (hasEventWindowOverlap) {
+      if (start <= ARRIVAL_CUTOFF_EARLY) {
+        eventPackageCost  = PACKAGE_EARLY_RATE;
+        eventPackageLabel = '26 Jan 12 PM – 30 Jan 11 AM';
+      } else if (start <= ARRIVAL_CUTOFF_LATE) {
+        eventPackageCost  = PACKAGE_MID_RATE;
+        eventPackageLabel = '26 Jan 12 PM – 30 Jan 11 AM';
+      } else {
+        eventPackageCost  = PACKAGE_LATE_RATE;
+        eventPackageLabel = '27 Jan 12 PM – 30 Jan 11 AM';
+      }
+    }
+
+    const outsideCostPerPerson = outsideWindowNights * RATE_OUTSIDE_NIGHT;
+    const costPerPerson        = eventPackageCost + outsideCostPerPerson;
+    const grandTotal           = costPerPerson * totalPeople;
+    const formattedTotal       = `₹${grandTotal.toLocaleString('en-IN')}`;
+
+    summaryEventPackage.textContent  = `₹${eventPackageCost.toLocaleString('en-IN')} (${eventPackageLabel})`;
+    summaryOutsideNights.textContent = `${outsideWindowNights} night(s) (₹${outsideCostPerPerson.toLocaleString('en-IN')})`;
+    summaryPerPerson.textContent     = `₹${costPerPerson.toLocaleString('en-IN')}`;
+    displayTotal.textContent         = formattedTotal;
+    qrPayAmount.textContent          = formattedTotal;
+
+    hiddenEventPackageType.value = eventPackageLabel;
+    hiddenEventPackageRate.value = eventPackageCost;
+    hiddenOutsideNights.value    = outsideWindowNights;
+    hiddenTotal.value            = grandTotal;
+  }
+
+  function resetSummary() {
+    summaryEventPackage.textContent  = '₹0 (None)';
+    summaryOutsideNights.textContent = '0 night(s) (₹0)';
+    summaryPerPerson.textContent     = '₹0';
+    displayTotal.textContent         = '₹0';
+    qrPayAmount.textContent          = '₹0';
+
+    hiddenEventPackageType.value = 'None';
+    hiddenEventPackageRate.value = 0;
+    hiddenOutsideNights.value    = 0;
+    hiddenTotal.value            = 0;
+  }
+
+  [
+    maleStudentsInput,
+    femaleStudentsInput,
+    mentorGenderSelect,
+    checkinDate,
+    checkinTime,
+    checkoutDate,
+    checkoutTime
+  ].forEach(el => {
+    el.addEventListener('input', calculateBooking);
+    el.addEventListener('change', calculateBooking);
+  });
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = error => reject(error);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  bookingForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitError.style.display = 'none';
+
+    const totalPeople = parseInt(hiddenTotalParticipants.value) || 0;
+    if (totalPeople <= 0) {
+      peopleError.style.display = 'block';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Uploading Receipt & Submitting...';
+
+    try {
+      const file = paymentReceiptInput.files[0];
+      let fileData = '';
+      let fileName = '';
+      let fileMimeType = '';
+
+      if (file) {
+        fileData = await readFileAsBase64(file);
+        fileName = file.name;
+        fileMimeType = file.type;
+      }
+
+      const payload = {
+        teamId: document.getElementById('teamId').value.trim(),
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        secondaryPhone: document.getElementById('secondaryPhone').value.trim(),
+        collegeName: document.getElementById('collegeName').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        state: document.getElementById('state').value.trim(),
+        country: document.getElementById('country').value.trim(),
+        maleStudents: maleStudentsInput.value,
+        femaleStudents: femaleStudentsInput.value,
+        mentorComing: mentorComingSelect.value,
+        mentorGender: mentorGenderSelect.value,
+        totalParticipants: hiddenTotalParticipants.value,
+        checkinDate: checkinDate.value,
+        checkinTime: checkinTime.value,
+        checkoutDate: checkoutDate.value,
+        checkoutTime: checkoutTime.value,
+        eventPackageType: hiddenEventPackageType.value,
+        eventPackageRate: hiddenEventPackageRate.value,
+        outsideNights: hiddenOutsideNights.value,
+        totalAmount: hiddenTotal.value,
+        amountPaid: document.getElementById('amountPaid').value.trim(),
+        transactionNo: document.getElementById('transactionNo').value.trim(),
+        fileData,
+        fileName,
+        fileMimeType
+      };
+
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (result.status === 'success') {
+        document.getElementById('confTeamId').textContent = payload.teamId;
+        document.getElementById('confAmount').textContent = `₹${Number(payload.totalAmount).toLocaleString('en-IN')}`;
+        document.getElementById('confPaidAmount').textContent = `₹${Number(payload.amountPaid).toLocaleString('en-IN')}`;
+        bookingForm.style.display = 'none';
+        document.getElementById('successBox').style.display = 'block';
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+    } catch (err) {
+      submitError.textContent = 'Submission error: ' + err.message;
+      submitError.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Confirm Booking';
+    }
+  });
+</script>
+
+</body>
+</html>
