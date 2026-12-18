@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Event Accommodation & Food Booking</title>
+  <title>Health Hack 3.0 - Accommodation & Food Booking</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -94,7 +94,7 @@
       margin-top: 4px;
     }
 
-    /* Visual Window Calendar (25 Jan 2027 - 31 Jan 2027) */
+    /* Visual Window Calendar (26 Jan 2027 - 30 Jan 2027) */
     .window-calendar {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -136,8 +136,8 @@
     .dot-out { background: #059669; }
     .cal-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
       text-align: center;
     }
     .cal-dow {
@@ -150,7 +150,7 @@
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 6px;
-      padding: 6px 2px;
+      padding: 8px 2px;
       font-size: 12px;
       color: #1e293b;
       cursor: pointer;
@@ -310,13 +310,13 @@
   <p class="subtitle">Shared accommodation and meal booking for student teams and mentors.</p>
 
   <div class="pricing-notice">
-    <strong>Accommodation Type:</strong> Sharing basis, includes food (breakfast, lunch, and dinner)
+    <strong>Accommodation Type:</strong> Sharing basis
     <ul>
-      	  <li><strong>Please note:</strong> Your lodging will be confirmed if payment is received by the deadline. If not, you will need to arrange your own accommodation.</li>
-	  <li><strong>We encourage you to provide your accommodation details by </strong> 27-12-2026.</li>
-	  <li><strong>If you have any questions, please don't hesitate to contact us at </strong> healthhack@vitbhopal.ac.in </li>
-	  <li><strong>Yuvank Bhargava: </strong> 9760904220</li>
-	  <li><strong>Aradhya Negi: </strong> 7249074235</li>
+      <li><strong>Please note:</strong> Your lodging will be confirmed if payment is received by the deadline. If not, you will need to arrange your own accommodation.</li>
+      <li><strong>We encourage you to provide your accommodation details by </strong> 27-12-2026.</li>
+      <li><strong>If you have any questions, please don't hesitate to contact us at </strong> healthhack@vitbhopal.ac.in </li>
+      <li><strong>Yuvank Bhargava: </strong> 9760904220</li>
+      <li><strong>Aradhya Negi: </strong> 7249074235</li>
     </ul>
   </div>
 
@@ -409,11 +409,11 @@
     <div id="peopleError" class="error">Please enter at least 1 student or mentor requiring accommodation.</div>
 
     <!-- Section 4: Schedule -->
-    <div class="section-title">Check-in &amp; Check-out Schedule (25 Jan – 31 Jan 2027)</div>
+    <div class="section-title">Check-in &amp; Check-out Schedule (26 Jan – 30 Jan 2027)</div>
 
     <div class="window-calendar">
       <div class="cal-header">
-        <span>Window: 25 Jan – 31 Jan 2027 (Orange bar = Event Food Days 27–29)</span>
+        <span>Window: 26 Jan – 30 Jan 2027 (Orange bar = Event Food Days 27–29)</span>
         <div class="cal-legend">
           <span><i class="dot dot-in"></i> Check-in</span>
           <span><i class="dot dot-stay"></i> Stay</span>
@@ -427,10 +427,10 @@
     <div class="row">
       <div class="form-group">
         <label for="checkinDate">Check-in Date *</label>
-        <input type="date" id="checkinDate" name="checkinDate" min="2027-01-25" max="2027-01-31" required />
+        <input type="date" id="checkinDate" name="checkinDate" min="2027-01-26" max="2027-01-30" required />
       </div>
       <div class="form-group">
-        <label for="checkinTime">Check-in Time *</label>
+        <label for="checkinTime">Check-in Time (Standard: 12:00 PM) *</label>
         <input type="time" id="checkinTime" name="checkinTime" value="12:00" required />
       </div>
     </div>
@@ -438,20 +438,20 @@
     <div class="row">
       <div class="form-group">
         <label for="checkoutDate">Check-out Date *</label>
-        <input type="date" id="checkoutDate" name="checkoutDate" min="2027-01-25" max="2027-01-31" required />
+        <input type="date" id="checkoutDate" name="checkoutDate" min="2027-01-26" max="2027-01-30" required />
       </div>
       <div class="form-group">
-        <label for="checkoutTime">Check-out Time *</label>
-        <input type="time" id="checkoutTime" name="checkoutTime" value="11:00" required />
+        <label for="checkoutTime">Check-out Time (Standard: 10:00 AM) *</label>
+        <input type="time" id="checkoutTime" name="checkoutTime" value="10:00" required />
       </div>
     </div>
 
-    <div id="dateError" class="error">Please select valid dates between 25 Jan 2027 and 31 Jan 2027 (check-out date cannot be before check-in date).</div>
+    <div id="dateError" class="error">Please select valid dates between 26 Jan 2027 and 30 Jan 2027 (check-out date cannot be before check-in date).</div>
 
     <!-- Hidden calculated values -->
     <input type="hidden" id="totalParticipants" value="0" />
-    <input type="hidden" id="eventPackageType" value="Stay (₹300/night) + Food (₹500 Event / ₹200 Other)" />
-    <input type="hidden" id="eventPackageRate" value="300" />
+    <input type="hidden" id="eventPackageType" value="₹800/night" />
+    <input type="hidden" id="eventPackageRate" value="800" />
     <input type="hidden" id="totalNights" value="0" />
     <input type="hidden" id="eventFoodDays" value="0" />
     <input type="hidden" id="otherFoodDays" value="0" />
@@ -529,15 +529,19 @@
   const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwFZ4O03IhPJkPkoW0J2nngCT5pPmHfOCMz3vV6JAmcT11gJs47LDGXhTILVZIZK1inSg/exec';
 
   // =========================================================================
-  // 2. SEPARATED ACCOMMODATION & FOOD RATES
+  // 2. SIMPLIFIED PRICING RATES
   // =========================================================================
-  const RATE_NIGHT_STAY      = 300; // Per night accommodation
-  const RATE_FOOD_EVENT_DAY  = 500; // 27, 28, 29 Jan 2027 (all 3 meals)
-  const RATE_FOOD_OTHER_DAY  = 200; // 25, 26, 30, 31 Jan 2027
-  const EVENT_FOOD_DATES     = new Set(['2027-01-27', '2027-01-28', '2027-01-29']);
+  const RATE_PER_NIGHT          = 800; // Flat ₹800 per night
+  const RATE_29TH_FOOD          = 400; // Added if Check-in is 27/28 Jan & Check-out is 29 Jan <= 10:00 AM
+  const RATE_EARLY_26_LATE_30   = 600; // Early check-in on 26 Jan (<12 PM) or late check-out on 30 Jan (>10 AM)
+  const EVENT_NIGHT_DATES       = new Set(['2027-01-27', '2027-01-28', '2027-01-29']);
 
-  const MIN_ALLOWED_DATE = '2027-01-25';
-  const MAX_ALLOWED_DATE = '2027-01-31';
+  const MIN_ALLOWED_DATE = '2027-01-26';
+  const MAX_ALLOWED_DATE = '2027-01-30';
+
+  // Standard Check-in (12:00 PM) and Check-out (10:00 AM) thresholds in minutes
+  const STD_CHECKIN_MINUTES  = 12 * 60; // 12:00 PM
+  const STD_CHECKOUT_MINUTES = 10 * 60; // 10:00 AM
 
   // DOM Elements
   const bookingForm         = document.getElementById('bookingForm');
@@ -575,30 +579,21 @@
   const hiddenOtherFoodDays     = document.getElementById('otherFoodDays');
   const hiddenTotal             = document.getElementById('totalAmount');
 
-  function formatDateISO(date) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, '0');
-    const d = String(date.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
-  }
-
   // =========================================================================
-  // VISUAL CALENDAR (25 Jan 2027 - 31 Jan 2027)
+  // VISUAL CALENDAR (26 Jan 2027 - 30 Jan 2027)
   // =========================================================================
   const calendarGrid = document.getElementById('windowCalendarGrid');
   const windowDates  = [
-    { iso: '2027-01-25', day: 25, month: 'Jan' },
     { iso: '2027-01-26', day: 26, month: 'Jan' },
     { iso: '2027-01-27', day: 27, month: 'Jan' },
     { iso: '2027-01-28', day: 28, month: 'Jan' },
     { iso: '2027-01-29', day: 29, month: 'Jan' },
-    { iso: '2027-01-30', day: 30, month: 'Jan' },
-    { iso: '2027-01-31', day: 31, month: 'Jan' }
+    { iso: '2027-01-30', day: 30, month: 'Jan' }
   ];
 
   function renderWindowCalendar() {
     calendarGrid.innerHTML = '';
-    const daysOfWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const daysOfWeek = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     daysOfWeek.forEach(d => {
       const dow = document.createElement('div');
       dow.className = 'cal-dow';
@@ -613,7 +608,7 @@
       const cell = document.createElement('div');
       cell.className = 'cal-cell';
 
-      if (EVENT_FOOD_DATES.has(item.iso)) {
+      if (EVENT_NIGHT_DATES.has(item.iso)) {
         cell.classList.add('event-day');
       }
 
@@ -703,72 +698,64 @@
     const endDay             = new Date(outY, outM - 1, outD);
     const MS_PER_DAY         = 1000 * 60 * 60 * 24;
 
-    // =========================================================================
-    // A. ACCOMMODATION NIGHTS (₹300 / night)
-    // =========================================================================
-    let baseNights  = Math.round((endDay - startDay) / MS_PER_DAY);
-    let totalNights = baseNights === 0 ? 1 : baseNights;
-
-    // =========================================================================
-    // B. FOOD DAYS (₹500 Event Days: 27, 28, 29 Jan | ₹200 Other Days)
-    // =========================================================================
-    let eventFoodDays = 0;
-    let otherFoodDays = 0;
-
     const [inHour, inMin]   = (checkinTime.value || '12:00').split(':').map(Number);
-    const [outHour, outMin] = (checkoutTime.value || '11:00').split(':').map(Number);
+    const [outHour, outMin] = (checkoutTime.value || '10:00').split(':').map(Number);
     const inMinutes         = inHour * 60 + inMin;
     const outMinutes        = outHour * 60 + outMin;
 
-    const isCheckinAfter10pm        = inHour >= 22;
-    const isCheckout30Before9am     = (checkoutDate.value === '2027-01-30') && (outHour < 9);
-    const is26After3pmTo29Before7pm = (checkinDate.value === '2027-01-26') && (inMinutes > 15 * 60) &&
-                                      (checkoutDate.value === '2027-01-29') && (outMinutes < 19 * 60);
+    // A. Standard ₹800 per night + Early/Late Timing Rules
+    let baseNights       = Math.round((endDay - startDay) / MS_PER_DAY);
+    let totalNights      = baseNights === 0 ? 1 : baseNights;
+    let extraTimingFee   = 0;
+    let outsideExtraDays = 0;
 
-    const totalCalendarDays = baseNights + 1;
-
-    for (let i = 0; i < totalCalendarDays; i++) {
-      // Skip food for check-in day if checking in at or after 10:00 PM
-      if (i === 0 && isCheckinAfter10pm) {
-        continue;
+    if (baseNights > 0) {
+      // Early check-in before 12:00 PM
+      if (inMinutes < STD_CHECKIN_MINUTES) {
+        if (checkinDate.value === '2027-01-26') {
+          extraTimingFee += RATE_EARLY_26_LATE_30;
+          outsideExtraDays++;
+        } else {
+          totalNights++;
+        }
       }
 
-      const d = new Date(inY, inM - 1, inD + i);
-      const iso = formatDateISO(d);
-
-      // Skip extra food for 26 Jan if arriving after 3:00 PM and leaving 29 Jan before 7:00 PM
-      if (iso === '2027-01-26' && is26After3pmTo29Before7pm) {
-        continue;
-      }
-
-      // Skip food for 30 Jan if leaving 30 Jan morning before 9:00 AM
-      if (iso === '2027-01-30' && isCheckout30Before9am) {
-        continue;
-      }
-
-      if (EVENT_FOOD_DATES.has(iso)) {
-        eventFoodDays++;
-      } else {
-        otherFoodDays++;
+      // Late check-out after 10:00 AM
+      if (outMinutes > STD_CHECKOUT_MINUTES) {
+        if (checkoutDate.value === '2027-01-30') {
+          extraTimingFee += RATE_EARLY_26_LATE_30;
+          outsideExtraDays++;
+        } else {
+          totalNights++;
+        }
       }
     }
 
-    const stayCostPerPerson      = totalNights * RATE_NIGHT_STAY;
-    const eventFoodCostPerPerson = eventFoodDays * RATE_FOOD_EVENT_DAY;
-    const otherFoodCostPerPerson = otherFoodDays * RATE_FOOD_OTHER_DAY;
-    const costPerPerson          = stayCostPerPerson + eventFoodCostPerPerson + otherFoodCostPerPerson;
-    const grandTotal             = costPerPerson * totalPeople;
-    const formattedPerHead       = `₹${costPerPerson.toLocaleString('en-IN')}`;
-    const formattedTotal         = `₹${grandTotal.toLocaleString('en-IN')}`;
+    // B. 29th food charge: ONLY if Check-in is 27 or 28 Jan AND Check-out is 29 Jan at or before 10:00 AM
+    let extra29thCharge = 0;
+    if (
+      (checkinDate.value === '2027-01-27' || checkinDate.value === '2027-01-28') &&
+      checkoutDate.value === '2027-01-29' &&
+      outMinutes <= STD_CHECKOUT_MINUTES
+    ) {
+      extra29thCharge = RATE_29TH_FOOD;
+    }
+
+    const costPerPerson    = (totalNights * RATE_PER_NIGHT) + extraTimingFee + extra29thCharge;
+    const grandTotal       = costPerPerson * totalPeople;
+    const formattedPerHead = `₹${costPerPerson.toLocaleString('en-IN')}`;
+    const formattedTotal   = `₹${grandTotal.toLocaleString('en-IN')}`;
 
     displayPerHead.textContent = formattedPerHead;
     displayTotal.textContent   = formattedTotal;
     qrPayAmount.textContent    = formattedTotal;
 
-    hiddenTotalNights.value   = totalNights;
-    hiddenEventFoodDays.value = eventFoodDays;
-    hiddenOtherFoodDays.value = otherFoodDays;
-    hiddenTotal.value         = grandTotal;
+    hiddenTotalNights.value      = totalNights;
+    hiddenEventFoodDays.value    = extra29thCharge > 0 ? 1 : 0;
+    hiddenOtherFoodDays.value    = outsideExtraDays;
+    hiddenTotal.value            = grandTotal;
+    hiddenEventPackageRate.value = RATE_PER_NIGHT;
+    hiddenEventPackageType.value = `₹${RATE_PER_NIGHT}/night${extraTimingFee ? ` + ₹${extraTimingFee} (Early 26 / Late 30)` : ''}${extra29thCharge ? ' + ₹400 (29th Food)' : ''}`;
   }
 
   function resetSummary() {
