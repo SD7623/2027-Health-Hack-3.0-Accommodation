@@ -249,7 +249,7 @@
       object-fit: contain;
     }
     .qr-caption {
-      font-size: 11px;
+      font-size: 15px;
       color: #64748b;
       margin-top: 4px;
       font-weight: 600;
@@ -310,7 +310,7 @@
   <p class="subtitle">Shared accommodation and meal booking for student teams and mentors.</p>
 
   <div class="pricing-notice">
-    <strong>Accommodation Type:</strong> Sharing basis
+    <strong>Accommodation Type:</strong> Sharing basis, includes food (breakfast, lunch, and dinner)
     <ul>
       <li><strong>Please note:</strong> Your lodging will be confirmed if payment is received by the deadline. If not, you will need to arrange your own accommodation.</li>
       <li><strong>We encourage you to provide your accommodation details by </strong> 27-12-2026.</li>
@@ -732,8 +732,16 @@
     }
 
     // B. 29th food charge: ONLY if Check-in is 27 or 28 Jan AND Check-out is 29 Jan at or before 10:00 AM
+    // Exception: If Check-in is 27 Jan at/after 10:00 PM and Check-out is 29 Jan at/before 10:00 AM -> ₹1,600 only
     let extra29thCharge = 0;
+    const is27After10pmTo29Before10am =
+      checkinDate.value === '2027-01-27' &&
+      inMinutes >= 22 * 60 &&
+      checkoutDate.value === '2027-01-29' &&
+      outMinutes <= STD_CHECKOUT_MINUTES;
+
     if (
+      !is27After10pmTo29Before10am &&
       (checkinDate.value === '2027-01-27' || checkinDate.value === '2027-01-28') &&
       checkoutDate.value === '2027-01-29' &&
       outMinutes <= STD_CHECKOUT_MINUTES
