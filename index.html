@@ -307,7 +307,7 @@
 
 <div class="container">
   <h2>Health Hack 3.0-Accommodation Registration</h2>
-  <p class="subtitle">Shared accommodation and meal booking for student teams and mentors.</p>
+  <p class="subtitle">Shared accommodation</p>
 
   <div class="pricing-notice">
     <strong>Accommodation Type:</strong> Sharing basis
@@ -732,7 +732,10 @@
     }
 
     // B. 29th food charge: ONLY if Check-in is 27 or 28 Jan AND Check-out is 29 Jan at or before 10:00 AM
-    // Exception: If Check-in is 27 Jan at/after 10:00 PM and Check-out is 29 Jan at/before 10:00 AM -> ₹1,600 only
+    // Exceptions (skip ₹400):
+    // 1. Check-in 27 Jan at/after 10:00 PM & Check-out 29 Jan at/before 10:00 AM -> ₹1,600 only
+    // 2. Check-in 27 Jan before 12:00 PM & Check-out 29 Jan at/before 10:00 AM -> ₹2,400 only
+    // 3. Check-in 28 Jan before 12:00 PM & Check-out 29 Jan at/before 10:00 AM -> ₹1,600 only
     let extra29thCharge = 0;
     const is27After10pmTo29Before10am =
       checkinDate.value === '2027-01-27' &&
@@ -740,8 +743,15 @@
       checkoutDate.value === '2027-01-29' &&
       outMinutes <= STD_CHECKOUT_MINUTES;
 
+    const is27Or28Before12pmTo29Before10am =
+      (checkinDate.value === '2027-01-27' || checkinDate.value === '2027-01-28') &&
+      inMinutes < STD_CHECKIN_MINUTES &&
+      checkoutDate.value === '2027-01-29' &&
+      outMinutes <= STD_CHECKOUT_MINUTES;
+
     if (
       !is27After10pmTo29Before10am &&
+      !is27Or28Before12pmTo29Before10am &&
       (checkinDate.value === '2027-01-27' || checkinDate.value === '2027-01-28') &&
       checkoutDate.value === '2027-01-29' &&
       outMinutes <= STD_CHECKOUT_MINUTES
